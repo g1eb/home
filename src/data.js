@@ -12,8 +12,9 @@ export const profile = {
 
 // Newest first. `demo` is the live URL; leave it null until the project is on
 // GitHub Pages and the card will link to the repository instead.
-// `image` is optional: put a screenshot in /public/previews and set e.g.
-// image: './previews/wikitown.png' to replace the drawn thumbnail.
+// `image` is optional: put a screenshot of the live demo in /public/previews
+// (960px wide is plenty) and set e.g. image: './previews/wikitown.jpg'. Until
+// then the card shows the drawn thumbnail named in `thumb`.
 export const projects = [
   {
     title: 'WikiTown',
@@ -21,6 +22,7 @@ export const projects = [
     description: 'Wikipedia as a small illustrated town of hexagonal tiles. Each building opens a reading list of related articles.',
     tags: ['React', 'Vite', 'GSAP'],
     thumb: 'town',
+    image: './previews/wikitown.jpg',
     demo: 'https://g1eb.github.io/WikiTown/',
     repo: 'https://github.com/g1eb/WikiTown',
   },
