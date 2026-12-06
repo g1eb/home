@@ -190,7 +190,7 @@ function Contact() {
       <h2 className="section__title" id="contact-title">Get in touch</h2>
       <a className="contact__mail" href={`mailto:${profile.email}`}>{profile.email}</a>
       <p className="contact__more">
-        Code lives at <a href={profile.github} target="_blank" rel="noreferrer">github.com/{profile.handle}</a>.
+        All code lives on <a href={profile.github} target="_blank" rel="noreferrer">github.com/{profile.handle}</a>
       </p>
     </footer>
   )
