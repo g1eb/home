@@ -193,7 +193,7 @@ a:focus-visible {
 }
 @media (min-width: 960px) {
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-  .card--more { grid-column: span 2; }
+  .card--more { grid-column: 1 / -1; }
 }
 
 /* The card is a thin frame. Its background is the border: a faint line plus

@@ -105,6 +105,15 @@ export const projects = [
     repo: 'https://github.com/g1eb/angular-text-animation',
   },
   {
+    title: 'g1b-tab',
+    year: 2016,
+    description: 'A Chrome extension that swaps the default new tab page for a better looking one.',
+    tags: ['Chrome extension'],
+    thumb: 'tab',
+    demo: null,
+    repo: 'https://github.com/g1eb/g1b-tab',
+  },
+  {
     title: 'Angular datetime inputs',
     year: 2016,
     description: 'Angular directives for date and time input fields.',
@@ -130,6 +139,15 @@ export const projects = [
     thumb: 'heatmap2',
     demo: null,
     repo: 'https://github.com/g1eb/angular-calendar-heatmap',
+  },
+  {
+    title: 'NewTab++',
+    year: 2015,
+    description: 'A Chrome extension with a minimal new tab page: a quiet gateway to the rest of the web.',
+    tags: ['Chrome extension'],
+    thumb: 'tab2',
+    demo: null,
+    repo: 'https://github.com/g1eb/NewTab',
   },
 ]
 

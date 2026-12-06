@@ -180,6 +180,31 @@ function Ram() {
   )
 }
 
+function Tab({ minimal }) {
+  return (
+    <>
+      <path d="M36 62 q0 -14 14 -14 h70 q10 0 14 10 l6 14 h144 v96 q0 8 -8 8 h-232 q-8 0 -8 -8 z" fill={PAPER} fillOpacity=".12" />
+      <rect x="36" y="72" width="248" height="104" rx="8" fill={PAPER} fillOpacity=".1" />
+      <circle cx="56" cy="60" r="5" fill={minimal ? PINK : EMBER} />
+      <line x1="70" y1="60" x2="112" y2="60" stroke={PAPER} strokeOpacity=".6" strokeWidth="5" strokeLinecap="round" />
+      {minimal ? (
+        <>
+          <rect x="84" y="108" width="152" height="30" rx="15" fill={PAPER} />
+          <circle cx="104" cy="123" r="6" fill="none" stroke={EMBER} strokeWidth="3" />
+          <line x1="108.5" y1="127.5" x2="113" y2="132" stroke={EMBER} strokeWidth="3" strokeLinecap="round" />
+        </>
+      ) : (
+        <>
+          <text x="160" y="126" textAnchor="middle" fontFamily="'Bricolage Grotesque Variable', sans-serif" fontWeight="800" fontSize="46" fill={PAPER}>10:34</text>
+          {[0, 1, 2, 3, 4].map((i) => (
+            <rect key={i} x={98 + i * 26} y="142" width="18" height="18" rx="5" fill={[EMBER, PINK, PEACH, PINK, EMBER][i]} />
+          ))}
+        </>
+      )}
+    </>
+  )
+}
+
 const MOTIFS = {
   town: <Town />,
   cat: <Cat />,
@@ -194,6 +219,8 @@ const MOTIFS = {
   range: <Range />,
   notes: <Notes />,
   ram: <Ram />,
+  tab: <Tab />,
+  tab2: <Tab minimal />,
 }
 
 export default function Thumb({ kind, image, title }) {
