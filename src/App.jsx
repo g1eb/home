@@ -81,8 +81,10 @@ function Card({ project }) {
 function Projects() {
   const grid = useRef(null)
 
-  // Cursor glow. Every card gets the pointer position in its own coordinates,
-  // so the glow is one light that spills across neighbouring cards.
+  // Flashlight on the cards. Every card gets the pointer position in its own
+  // coordinates, so one beam lights whichever cards it falls across. It
+  // tracks the pointer anywhere on the page, and while scrolling, so the
+  // light reaches a card before the pointer does.
   useEffect(() => {
     const el = grid.current
     let frame = 0
@@ -95,19 +97,20 @@ function Projects() {
         card.style.setProperty('--y', `${point.y - r.top}px`)
       }
     }
+    const schedule = () => {
+      if (point && !frame) frame = requestAnimationFrame(paint)
+    }
     const onMove = (e) => {
       if (e.pointerType === 'touch') return
       point = { x: e.clientX, y: e.clientY }
-      el.classList.add('is-lit')
-      if (!frame) frame = requestAnimationFrame(paint)
+      schedule()
     }
-    const onLeave = () => el.classList.remove('is-lit')
-    el.addEventListener('pointermove', onMove, { passive: true })
-    el.addEventListener('pointerleave', onLeave)
+    window.addEventListener('pointermove', onMove, { passive: true })
+    window.addEventListener('scroll', schedule, { passive: true })
     return () => {
       cancelAnimationFrame(frame)
-      el.removeEventListener('pointermove', onMove)
-      el.removeEventListener('pointerleave', onLeave)
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('scroll', schedule)
     }
   }, [])
 

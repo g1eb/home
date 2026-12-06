@@ -196,8 +196,8 @@ a:focus-visible {
   .card--more { grid-column: span 2; }
 }
 
-/* The card is a 1px frame. Its background is the border: a faint line plus
-   a radial glow centred on the pointer (--x, --y are set per card in JS). */
+/* The card is a thin frame. Its background is the border: a faint line plus
+   the beam, centred on the pointer (--x, --y are set per card in JS). */
 .card {
   --x: -999px;
   --y: -999px;
@@ -209,25 +209,43 @@ a:focus-visible {
   isolation: isolate;
 }
 .card::before,
+.card__inner::before,
 .card__inner::after {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  opacity: 0;
-  transition: opacity 0.35s;
   pointer-events: none;
 }
+/* The beam on the border. */
 .card::before {
-  background: radial-gradient(420px circle at var(--x) var(--y), #ffd9b8, rgba(255, 95, 162, 0.6) 35%, transparent 65%);
+  background: radial-gradient(440px circle at var(--x) var(--y), #fff6dc, rgba(255, 170, 110, 0.85) 30%, transparent 62%);
   z-index: -1;
 }
+/* The beam on the card face: warm light added on top of the content. */
 .card__inner::after {
-  background: radial-gradient(520px circle at var(--x) var(--y), rgba(255, 150, 90, 0.3), transparent 60%);
+  background: radial-gradient(
+    400px circle at var(--x) var(--y),
+    rgba(255, 236, 190, 0.34),
+    rgba(255, 150, 100, 0.14) 45%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
   z-index: 2;
 }
-.grid.is-lit .card::before,
-.grid.is-lit .card__inner::after { opacity: 1; }
+/* With a mouse, the cards sit in shade until the beam reaches them: a dark
+   veil with a hole cut out around the pointer. Touch screens get no veil. */
+@media (hover: hover) and (pointer: fine) {
+  .card__inner::before {
+    background: rgba(8, 0, 40, 0.46);
+    -webkit-mask-image: radial-gradient(560px circle at var(--x) var(--y), transparent 30%, #000 85%);
+    mask-image: radial-gradient(560px circle at var(--x) var(--y), transparent 30%, #000 85%);
+    z-index: 2;
+    transition: opacity 0.2s;
+  }
+  .card:hover .card__inner::before { opacity: 0.35; }
+  .card:focus-within .card__inner::before { opacity: 0; }
+}
 
 .card__inner {
   position: relative;
