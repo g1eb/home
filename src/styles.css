@@ -307,9 +307,26 @@ a:focus-visible {
 }
 .card__tags { color: rgba(255, 244, 236, 0.6); }
 .card__links { display: flex; align-items: center; gap: 14px; }
-.card__live { font-weight: 600; color: var(--peach); }
-.card__live--code { color: rgba(255, 244, 236, 0.85); }
-.card:hover .card__live { text-decoration: underline; text-underline-offset: 4px; }
+.card__live {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--ember);
+  color: var(--ink);
+  font-weight: 700;
+  /* Sit above the shade on the card so the label is always at full brightness. */
+  position: relative;
+  z-index: 3;
+  pointer-events: none;
+}
+.card:hover .card__live { background: #ff6a2b; }
+.card__live--code {
+  padding: 0;
+  background: none;
+  color: rgba(255, 244, 236, 0.85);
+  font-weight: 600;
+  z-index: auto;
+}
+.card:hover .card__live--code { background: none; text-decoration: underline; text-underline-offset: 4px; }
 .card__code {
   position: relative;
   z-index: 4;
