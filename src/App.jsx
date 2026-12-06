@@ -54,7 +54,7 @@ function Hero() {
 }
 
 function Card({ project }) {
-  const { title, year, description, tags, thumb, image, demo, repo } = project
+  const { title, year, description, tags, thumb, image, demo, demoLabel, repo } = project
   const primary = demo || repo
   return (
     <article className="card">
@@ -71,7 +71,7 @@ function Card({ project }) {
           <div className="card__foot">
             <span className="card__tags">{tags.join(', ')}</span>
             <span className="card__links">
-              {demo && <span className="card__live">Live demo</span>}
+              {demo && <span className="card__live">{demoLabel || 'Live demo'}</span>}
               {demo && repo && (
                 <a className="card__code" href={repo} target="_blank" rel="noreferrer">Code</a>
               )}

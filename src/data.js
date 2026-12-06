@@ -11,7 +11,8 @@ export const profile = {
 }
 
 // Newest first. `demo` is the live URL; leave it null until the project is on
-// GitHub Pages and the card will link to the repository instead.
+// GitHub Pages and the card will link to the repository instead. `demoLabel`
+// replaces the words "Live demo" on the card, e.g. for a store listing.
 // `image` is optional: put a screenshot of the live demo in /public/previews
 // (960px wide is plenty) and set e.g. image: './previews/wikitown.jpg'. Until
 // then the card shows the drawn thumbnail named in `thumb`.
@@ -113,7 +114,8 @@ export const projects = [
     description: 'A Chrome extension that swaps the default new tab page for a better looking one.',
     tags: ['Chrome extension'],
     thumb: 'tab',
-    demo: null,
+    demo: 'https://chromewebstore.google.com/detail/g1b/nnddcgoiijlgjmeeodhhbebcjlmgdnnh',
+    demoLabel: 'Chrome Web Store',
     repo: 'https://github.com/g1eb/g1b-tab',
   },
   {
@@ -149,7 +151,8 @@ export const projects = [
     description: 'A Chrome extension with a minimal new tab page: a quiet gateway to the rest of the web.',
     tags: ['Chrome extension'],
     thumb: 'tab2',
-    demo: null,
+    demo: 'https://chromewebstore.google.com/detail/newtab++/kjmkkbgkkcobcmepmdljdfdfanmmhjjp',
+    demoLabel: 'Chrome Web Store',
     repo: 'https://github.com/g1eb/NewTab',
   },
 ]
