@@ -20,6 +20,9 @@ teaching and publications.
 
 ## Deploy
 
-`.github/workflows/deploy.yml` builds and publishes to GitHub Pages on every
-push to `main`. In the repository settings, set Pages > Source to
-"GitHub Actions". For g1eb.com, add a `public/CNAME` file containing `g1eb.com`.
+    npm run deploy
+
+This builds the site and pushes the contents of `dist/` to the `gh-pages`
+branch, which GitHub Pages serves. The branch is created on the first run.
+In the repository settings, set Pages > Source to "Deploy from a branch" and
+pick `gh-pages`.
