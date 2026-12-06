@@ -205,11 +205,31 @@ function Tab({ minimal }) {
   )
 }
 
+function Scroll() {
+  return (
+    <>
+      <rect x="128" y="34" width="64" height="104" rx="32" fill="none" stroke={PAPER} strokeOpacity=".75" strokeWidth="4" />
+      <rect x="155" y="54" width="10" height="24" rx="5" fill={EMBER} />
+      <polygon points="160,8 172,24 148,24" fill={PINK} />
+      <polygon points="160,166 172,150 148,150" fill={PAPER} fillOpacity=".5" />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <rect key={i} x="40" y={40 + i * 26} width={[56, 40, 62, 34, 50][i]} height="12" rx="6" fill={PAPER} fillOpacity={i === 1 ? 0.6 : 0.14} />
+      ))}
+      {[0, 1, 2, 3, 4].map((i) => (
+        <rect key={i} x={[224, 240, 218, 246, 230][i]} y={40 + i * 26} width={[56, 40, 62, 34, 50][i]} height="12" rx="6" fill={PAPER} fillOpacity={i === 3 ? 0.6 : 0.14} />
+      ))}
+    </>
+  )
+}
+
 const MOTIFS = {
   town: <Town />,
   cat: <Cat />,
   heatmap: <Heatmap seed={3} />,
   heatmap2: <Heatmap seed={88} />,
+  heatmap3: <Heatmap seed={41} />,
+  heatmap4: <Heatmap seed={150} />,
+  scroll: <Scroll />,
   sequencer: <Sequencer />,
   cloud: <Cloud />,
   text: <Text label="React!?" />,
