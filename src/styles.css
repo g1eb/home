@@ -420,6 +420,10 @@ a:focus-visible {
   margin-bottom: 6px;
 }
 .row__title--pub { font-size: 1.15rem; margin-bottom: 2px; }
+.row__title a { text-decoration: none; }
+.row__title a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; color: var(--peach); }
+.section__more { margin-top: 22px; }
+.section__more a { font-weight: 500; text-underline-offset: 4px; }
 .row__course { font-weight: 500; }
 .row__note { color: rgba(255, 244, 236, 0.78); margin-top: 4px; }
 .row--tight .row__note { margin-top: 0; }

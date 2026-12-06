@@ -7,6 +7,7 @@ export const profile = {
   bio: "Twelve years of building web applications, data visualizations and research software, most recently at USC's Information Sciences Institute. Five years of teaching programming and databases at Chapman, USC and UCLA.",
   email: 'mail@g1eb.com',
   github: 'https://github.com/g1eb',
+  scholar: 'https://scholar.google.com/citations?user=bM_vetkAAAAJ',
 }
 
 // Newest first. `demo` is the live URL; leave it null until the project is on
@@ -178,13 +179,17 @@ export const teaching = [
   },
 ]
 
-// Add `url` to any entry to make its title a link.
+// Each title links to the paper's page on Google Scholar. The id is the last
+// part of that page's address (citation_for_view=<user>:<id>).
+const scholarPage = (id) =>
+  `https://scholar.google.com/citations?view_op=view_citation&hl=en&user=bM_vetkAAAAJ&citation_for_view=bM_vetkAAAAJ:${id}`
+
 export const publications = [
-  { title: 'Operational Collective Intelligence of Humans and Machines', venue: 'arXiv', year: 2024 },
-  { title: 'Hybrid Forecasting of Geopolitical Events', venue: 'AI Magazine', year: 2023 },
-  { title: 'User-Friendly Comparison of Similarity Algorithms on Wikidata', venue: 'CEUR-WS', year: 2021 },
-  { title: 'SAGE: A Hybrid Geopolitical Event Forecasting System', venue: 'IJCAI', year: 2019 },
-  { title: 'Topical Generalization for Presentation of User Profiles', venue: 'arXiv', year: 2016 },
-  { title: 'Topical Generalization of Expertise Profiles: Toward a Usable Up-To-Date Profile Page', venue: 'SWJ', year: 2016 },
-  { title: 'Discovering and Visualizing Stories in News', venue: 'LREC', year: 2014 },
+  { title: 'Operational Collective Intelligence of Humans and Machines', venue: 'arXiv', year: 2024, url: scholarPage('zYLM7Y9cAGgC') },
+  { title: 'Hybrid Forecasting of Geopolitical Events', venue: 'AI Magazine', year: 2023, url: scholarPage('IjCSPb-OGe4C') },
+  { title: 'User-Friendly Comparison of Similarity Algorithms on Wikidata', venue: 'CEUR-WS', year: 2021, url: scholarPage('UeHWp8X0CEIC') },
+  { title: 'SAGE: A Hybrid Geopolitical Event Forecasting System', venue: 'IJCAI', year: 2019, url: scholarPage('qjMakFHDy7sC') },
+  { title: 'Topical Generalization for Presentation of User Profiles', venue: 'arXiv', year: 2016, url: scholarPage('9yKSN-GCB0IC') },
+  { title: 'Topical Generalization of Expertise Profiles: Toward a Usable Up-To-Date Profile Page', venue: 'SWJ', year: 2016, url: scholarPage('2osOgNQ5qMEC') },
+  { title: 'Discovering and Visualising Stories in News', venue: 'LREC', year: 2014, url: scholarPage('u5HHmVD_uO8C') },
 ]
