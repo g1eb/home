@@ -95,7 +95,7 @@ function Cloud() {
     ['size', 150, 164, 17, PINK], ['weight', 276, 108, 14, PAPER], ['more', 48, 100, 14, PAPER],
   ]
   return (
-    <g fontFamily="'Bricolage Grotesque Variable', sans-serif" fontWeight="700" textAnchor="middle">
+    <g fontFamily="Ubuntu, sans-serif" fontWeight="700" textAnchor="middle">
       {words.map(([w, x, y, s, f]) => (
         <text key={w} x={x} y={y} fontSize={s} fill={f} fillOpacity={f === PAPER ? 0.55 : 1}>{w}</text>
       ))}
@@ -106,7 +106,7 @@ function Cloud() {
 function Text({ label }) {
   const next = rand(label.length * 13)
   return (
-    <g fontFamily="'Bricolage Grotesque Variable', sans-serif" fontWeight="800">
+    <g fontFamily="Ubuntu, sans-serif" fontWeight="700">
       {label.split('').map((ch, i) => {
         const lift = next()
         return (
@@ -121,7 +121,7 @@ function Text({ label }) {
 function Datetime({ variant }) {
   const parts = variant ? ['2016', '07', '10'] : ['12', '27', '17']
   return (
-    <g fontFamily="'Bricolage Grotesque Variable', sans-serif" fontWeight="700" textAnchor="middle">
+    <g fontFamily="Ubuntu, sans-serif" fontWeight="700" textAnchor="middle">
       {parts.map((p, i) => {
         const w = variant && i === 0 ? 96 : 68
         const x = variant ? [38, 146, 226][i] : 46 + i * 80
@@ -195,7 +195,7 @@ function Tab({ minimal }) {
         </>
       ) : (
         <>
-          <text x="160" y="126" textAnchor="middle" fontFamily="'Bricolage Grotesque Variable', sans-serif" fontWeight="800" fontSize="46" fill={PAPER}>10:34</text>
+          <text x="160" y="126" textAnchor="middle" fontFamily="Ubuntu, sans-serif" fontWeight="700" fontSize="46" fill={PAPER}>10:34</text>
           {[0, 1, 2, 3, 4].map((i) => (
             <rect key={i} x={98 + i * 26} y="142" width="18" height="18" rx="5" fill={[EMBER, PINK, PEACH, PINK, EMBER][i]} />
           ))}

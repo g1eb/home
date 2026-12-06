@@ -11,8 +11,7 @@
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
-    "@fontsource-variable/bricolage-grotesque": "^5.1.0",
-    "@fontsource-variable/instrument-sans": "^5.1.0",
+    "@fontsource/ubuntu": "^5.3.1",
     "gsap": "^3.12.5",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
