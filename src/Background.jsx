@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import Particles from './Particles.jsx'
 
-// Fixed layer behind the page: rising bubbles, and one beam of light, like a
+// Fixed layer behind the page: rising particles, and one beam of light, like a
 // flashlight pointed at the page. The beam follows the pointer; on touch
 // screens, where there is no pointer, it drifts slowly on its own.
 export default function Background() {
