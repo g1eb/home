@@ -168,7 +168,11 @@ a:focus-visible {
   letter-spacing: -0.045em;
   margin-left: -0.04em;
 }
-.hero__line { display: block; overflow: hidden; padding-bottom: 0.06em; }
+/* Each line is a mask for the load animation. The padding leaves room for
+   descenders (the y in the surname) inside the mask; the negative margin
+   takes that room back out of the layout. */
+.hero__line { display: block; overflow: hidden; padding-bottom: 0.26em; margin-bottom: -0.2em; }
+.hero__line:last-child { margin-bottom: -0.12em; }
 .hero__line > span { display: inline-block; }
 
 .hero__rest { margin-top: clamp(24px, 4vh, 44px); max-width: 40rem; }
