@@ -1,0 +1,203 @@
+import { useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import Background from './Background.jsx'
+import Thumb from './Thumb.jsx'
+import { profile, projects, teaching, publications } from './data.js'
+
+function Hero() {
+  const ref = useRef(null)
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const ctx = gsap.context(() => {
+      gsap.timeline({ defaults: { ease: 'expo.out' } })
+        .from('.hero__line span', { yPercent: 110, duration: 1.1, stagger: 0.09 }, 0.15)
+        .from('.hero__rest', { opacity: 0, y: 16, duration: 0.9 }, 0.55)
+    }, ref)
+    return () => ctx.revert()
+  }, [])
+
+  const [first, last] = profile.name.split(' ')
+  return (
+    <header className="hero" ref={ref}>
+      <nav className="nav" aria-label="Sections">
+        <a className="nav__home" href="#top">{profile.handle}</a>
+        <div className="nav__links">
+          <a className="nav__extra" href="#projects">Projects</a>
+          <a className="nav__extra" href="#teaching">Teaching</a>
+          <a className="nav__extra" href="#publications">Publications</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+      <div className="hero__body">
+        <h1 className="hero__name" aria-label={profile.name}>
+          <span className="hero__line" aria-hidden="true"><span>{first}</span></span>
+          <span className="hero__line" aria-hidden="true"><span>{last}</span></span>
+        </h1>
+        <div className="hero__rest">
+          <p className="hero__tagline">{profile.tagline}</p>
+          <p className="hero__bio">{profile.bio}</p>
+          <div className="hero__actions">
+            <a className="btn btn--solid" href="#projects">See projects</a>
+            <a className="btn" href={`mailto:${profile.email}`}>Email me</a>
+          </div>
+        </div>
+      </div>
+    </header>
+  )
+}
+
+function Card({ project }) {
+  const { title, year, description, tags, thumb, image, demo, repo } = project
+  const primary = demo || repo
+  return (
+    <article className="card">
+      <div className="card__inner">
+        <Thumb kind={thumb} image={image} title={title} />
+        <div className="card__text">
+          <div className="card__head">
+            <h3 className="card__title">
+              <a className="card__link" href={primary} target="_blank" rel="noreferrer">{title}</a>
+            </h3>
+            <span className="card__year">{year}</span>
+          </div>
+          <p className="card__desc">{description}</p>
+          <div className="card__foot">
+            <span className="card__tags">{tags.join(', ')}</span>
+            <span className="card__links">
+              {demo && <span className="card__live">Live demo</span>}
+              {demo && repo && (
+                <a className="card__code" href={repo} target="_blank" rel="noreferrer">Code</a>
+              )}
+              {!demo && <span className="card__live card__live--code">Code on GitHub</span>}
+            </span>
+          </div>
+        </div>
+      </div>
+    </article>
+  )
+}
+
+function Projects() {
+  const grid = useRef(null)
+
+  // Cursor glow. Every card gets the pointer position in its own coordinates,
+  // so the glow is one light that spills across neighbouring cards.
+  useEffect(() => {
+    const el = grid.current
+    let frame = 0
+    let point = null
+    const paint = () => {
+      frame = 0
+      for (const card of el.children) {
+        const r = card.getBoundingClientRect()
+        card.style.setProperty('--x', `${point.x - r.left}px`)
+        card.style.setProperty('--y', `${point.y - r.top}px`)
+      }
+    }
+    const onMove = (e) => {
+      if (e.pointerType === 'touch') return
+      point = { x: e.clientX, y: e.clientY }
+      el.classList.add('is-lit')
+      if (!frame) frame = requestAnimationFrame(paint)
+    }
+    const onLeave = () => el.classList.remove('is-lit')
+    el.addEventListener('pointermove', onMove, { passive: true })
+    el.addEventListener('pointerleave', onLeave)
+    return () => {
+      cancelAnimationFrame(frame)
+      el.removeEventListener('pointermove', onMove)
+      el.removeEventListener('pointerleave', onLeave)
+    }
+  }, [])
+
+  return (
+    <section className="section" id="projects" aria-labelledby="projects-title">
+      <h2 className="section__title" id="projects-title">Side projects</h2>
+      <div className="grid" ref={grid}>
+        {projects.map((p) => <Card key={p.title} project={p} />)}
+        <article className="card card--more">
+          <div className="card__inner">
+            <div className="card__text">
+              <h3 className="card__title card__title--more">
+                <a className="card__link" href={profile.github} target="_blank" rel="noreferrer">Everything else is on GitHub</a>
+              </h3>
+              <p className="card__desc">Research tools, experiments, course material and the older things that did not make this page.</p>
+              <span className="card__live card__live--code">github.com/{profile.handle}</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  )
+}
+
+function Teaching() {
+  return (
+    <section className="section" id="teaching" aria-labelledby="teaching-title">
+      <h2 className="section__title" id="teaching-title">Teaching</h2>
+      <ul className="rows">
+        {teaching.map((t) => (
+          <li className="row" key={t.school}>
+            <div className="row__when">{t.when}</div>
+            <div className="row__main">
+              <h3 className="row__title">{t.school}</h3>
+              {t.courses.map((c) => <p className="row__course" key={c}>{c}</p>)}
+              <p className="row__note">{t.note}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+function Publications() {
+  return (
+    <section className="section" id="publications" aria-labelledby="publications-title">
+      <h2 className="section__title" id="publications-title">Publications</h2>
+      <ul className="rows">
+        {publications.map((p) => (
+          <li className="row row--tight" key={p.title}>
+            <div className="row__when">{p.year}</div>
+            <div className="row__main">
+              <h3 className="row__title row__title--pub">
+                {p.url ? <a href={p.url} target="_blank" rel="noreferrer">{p.title}</a> : p.title}
+              </h3>
+              <p className="row__note">{p.venue}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+function Contact() {
+  return (
+    <footer className="section contact" id="contact" aria-labelledby="contact-title">
+      <h2 className="section__title" id="contact-title">Get in touch</h2>
+      <a className="contact__mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+      <p className="contact__more">
+        Code lives at <a href={profile.github} target="_blank" rel="noreferrer">github.com/{profile.handle}</a>.
+      </p>
+    </footer>
+  )
+}
+
+export default function App() {
+  return (
+    <div className="page" id="top">
+      <Background />
+      <div className="wrap">
+        <Hero />
+        <main>
+          <Projects />
+          <Teaching />
+          <Publications />
+        </main>
+        <Contact />
+      </div>
+    </div>
+  )
+}
