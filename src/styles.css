@@ -4,7 +4,7 @@
    Type:   Bricolage Grotesque (display), Instrument Sans (text).
    Layout: left aligned, one column of sections on a page-length radial sunset:
            the hero sits in the orange, projects in the magenta, contact in the indigo.
-   Signature: two ring sets behind the page that interfere around the cursor. */
+   Signature: the cursor is a flashlight. It lights the page and the cards. */
 
 :root {
   --ember: #ff4500;
@@ -78,34 +78,22 @@ a:focus-visible {
   z-index: 0;
 }
 
-.rings {
-  position: absolute;
-  width: 1400px;
-  height: 1400px;
-  mix-blend-mode: soft-light;
-}
-.rings circle {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 4;
-  opacity: 0.15;
-}
-.rings {
-  -webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent);
-  mask-image: radial-gradient(closest-side, #000 35%, transparent);
-}
-.rings--still { left: 72%; top: 34%; margin: -700px 0 0 -700px; }
-.rings--moving { left: 0; top: 0; margin: -700px 0 0 -700px; }
-
-.bg__glow {
+/* The flashlight: a hot centre, a wide soft falloff. */
+.bg__beam {
   position: absolute;
   left: 0;
   top: 0;
-  width: 720px;
-  height: 720px;
-  margin: -360px 0 0 -360px;
+  width: 820px;
+  height: 820px;
+  margin: -410px 0 0 -410px;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 196, 140, 0.42), rgba(255, 95, 162, 0.14) 55%, transparent);
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 244, 214, 0.62),
+    rgba(255, 214, 160, 0.34) 28%,
+    rgba(255, 150, 110, 0.12) 58%,
+    transparent
+  );
   mix-blend-mode: screen;
 }
 
@@ -370,9 +358,7 @@ a:focus-visible {
 
 @media (max-width: 639px) {
   .nav__extra { display: none; }
-  .rings { width: 1000px; height: 1000px; }
-  .rings--still, .rings--moving { margin: -500px 0 0 -500px; }
-  .bg__glow { width: 480px; height: 480px; margin: -240px 0 0 -240px; }
+  .bg__beam { width: 520px; height: 520px; margin: -260px 0 0 -260px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
