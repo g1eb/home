@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import Background from './Background.jsx'
 import Thumb from './Thumb.jsx'
+import profilePhoto from './assets/profile.jpg'
 import { profile, projects, teaching, publications } from './data.js'
 
 function Hero() {
@@ -11,6 +12,7 @@ function Hero() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const ctx = gsap.context(() => {
       gsap.timeline({ defaults: { ease: 'expo.out' } })
+        .from('.hero__photo', { scale: 0.6, opacity: 0, duration: 0.9 }, 0.1)
         .from('.hero__line span', { yPercent: 110, duration: 1.1, stagger: 0.09 }, 0.15)
         .from('.hero__rest', { opacity: 0, y: 16, duration: 0.9 }, 0.55)
     }, ref)
@@ -30,10 +32,13 @@ function Hero() {
         </div>
       </nav>
       <div className="hero__body">
-        <h1 className="hero__name" aria-label={profile.name}>
-          <span className="hero__line" aria-hidden="true"><span>{first}</span></span>
-          <span className="hero__line" aria-hidden="true"><span>{last}</span></span>
-        </h1>
+        <div className="hero__id">
+          <img className="hero__photo" src={profilePhoto} alt={`Portrait of ${profile.name}`} width="480" height="480" />
+          <h1 className="hero__name" aria-label={profile.name}>
+            <span className="hero__line" aria-hidden="true"><span>{first}</span></span>
+            <span className="hero__line" aria-hidden="true"><span>{last}</span></span>
+          </h1>
+        </div>
         <div className="hero__rest">
           <p className="hero__tagline">{profile.tagline}</p>
           <p className="hero__bio">{profile.bio}</p>
