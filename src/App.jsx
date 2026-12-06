@@ -23,7 +23,7 @@ function Hero() {
   return (
     <header className="hero" ref={ref}>
       <nav className="nav" aria-label="Sections">
-        <a className="nav__home" href="#top">{profile.handle}</a>
+        <a className="nav__home" href="#top">@{profile.handle}</a>
         <div className="nav__links">
           <a className="nav__extra" href="#projects">Projects</a>
           <a className="nav__extra" href="#teaching">Teaching</a>
