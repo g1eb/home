@@ -125,7 +125,8 @@ a:focus-visible {
 }
 .nav a { text-decoration: none; padding: 8px 0; }
 .nav a:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
-.nav__home { font-family: var(--display); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.02em; }
+.nav .nav__home { display: block; padding: 0; line-height: 0; }
+.logo { display: block; width: 52px; height: 52px; }
 .nav__links {
   display: flex;
   gap: clamp(16px, 2.4vw, 28px);

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import Background from './Background.jsx'
 import Thumb from './Thumb.jsx'
+import Logo from './Logo.jsx'
 import profilePhoto from './assets/profile.jpg'
 import { profile, projects, teaching, publications } from './data.js'
 
@@ -23,7 +24,7 @@ function Hero() {
   return (
     <header className="hero" ref={ref}>
       <nav className="nav" aria-label="Sections">
-        <a className="nav__home" href="#top">{profile.handle}</a>
+        <a className="nav__home" href="#top"><Logo title={`${profile.name}, back to top`} /></a>
         <div className="nav__links">
           <a className="nav__extra" href="#projects">Projects</a>
           <a className="nav__extra" href="#teaching">Teaching</a>
