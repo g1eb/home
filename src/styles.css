@@ -16,7 +16,7 @@
   --display: Ubuntu, 'Helvetica Neue', Arial, sans-serif;
   --text: Ubuntu, 'Helvetica Neue', Arial, sans-serif;
   --gutter: clamp(20px, 5vw, 56px);
-  --radius: 14px;
+  --radius: 18px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -197,8 +197,10 @@ a:focus-visible {
   .card--more { grid-column: 1 / -1; }
 }
 
-/* The card is a thin frame. Its background is the border: a faint line plus
-   the beam, centred on the pointer (--x, --y are set per card in JS). */
+/* The card is a pane of glass. The outer element is a thin frame whose
+   background is the rim: bright where light catches the top left and bottom
+   right edges, plus the beam, centred on the pointer (--x, --y are set per
+   card in JS). The inner element is the pane itself. */
 .card {
   --x: -999px;
   --y: -999px;
@@ -206,7 +208,14 @@ a:focus-visible {
   display: flex;
   padding: 1.5px;
   border-radius: var(--radius);
-  background: rgba(255, 244, 236, 0.16);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.6),
+    rgba(255, 255, 255, 0.12) 30%,
+    rgba(255, 255, 255, 0.06) 65%,
+    rgba(255, 255, 255, 0.34)
+  );
+  box-shadow: 0 22px 44px -22px rgba(10, 0, 51, 0.6);
   isolation: isolate;
 }
 .card::before,
@@ -239,7 +248,7 @@ a:focus-visible {
    veil with a hole cut out around the pointer. Touch screens get no veil. */
 @media (hover: hover) and (pointer: fine) {
   .card__inner::before {
-    background: rgba(8, 0, 40, 0.46);
+    background: rgba(8, 0, 40, 0.34);
     -webkit-mask-image: radial-gradient(560px circle at var(--x) var(--y), transparent 30%, #000 85%);
     mask-image: radial-gradient(560px circle at var(--x) var(--y), transparent 30%, #000 85%);
     z-index: 2;
@@ -256,8 +265,24 @@ a:focus-visible {
   flex-direction: column;
   min-width: 0;
   border-radius: calc(var(--radius) - 1px);
-  background: #12043f;
+  /* Tinted, frosted glass: the page shows through blurred, with a sheen
+     across the top left and a lit inner edge. The tint keeps text readable
+     over the orange end of the page. */
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.03) 34%, rgba(255, 255, 255, 0) 60%),
+    rgba(18, 4, 63, 0.5);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 22px rgba(255, 255, 255, 0.05);
   overflow: hidden;
+}
+/* Without backdrop blur the glass would be see-through but not frosted, so
+   fall back to a more solid pane. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card__inner { background: rgba(18, 4, 63, 0.86); }
 }
 
 .card__thumb {
@@ -276,8 +301,9 @@ a:focus-visible {
   flex-direction: column;
   gap: 8px;
   padding: 18px 20px 20px;
-  background: #12043f;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
+.card--more .card__text { border-top: 0; }
 
 .card__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .card__title {
@@ -337,8 +363,7 @@ a:focus-visible {
   text-underline-offset: 4px;
 }
 
-.card--more .card__text { justify-content: center; gap: 12px; padding: clamp(24px, 4vw, 40px); background: transparent; }
-.card--more .card__inner { background: linear-gradient(120deg, #2a0a66, #5b0a7c); }
+.card--more .card__text { justify-content: center; gap: 12px; padding: clamp(24px, 4vw, 40px); }
 .card__title--more { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 700; letter-spacing: -0.03em; }
 .card--more .card__desc { max-width: 34rem; }
 

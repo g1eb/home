@@ -229,7 +229,7 @@ export default function Thumb({ kind, image, title }) {
   }
   return (
     <svg className="card__thumb" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <rect width="320" height="200" fill="#1B0A5C" />
+      <rect width="320" height="200" fill="#1B0A5C" fillOpacity="0.28" />
       {MOTIFS[kind]}
     </svg>
   )
