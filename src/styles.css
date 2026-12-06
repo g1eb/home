@@ -78,7 +78,7 @@ a:focus-visible {
   z-index: 0;
 }
 
-/* The flashlight: a hot centre, a wide soft falloff. */
+/* The flashlight: a bright, tight centre and a quick falloff to a faint rim. */
 .bg__beam {
   position: absolute;
   left: 0;
@@ -89,9 +89,10 @@ a:focus-visible {
   border-radius: 50%;
   background: radial-gradient(
     closest-side,
-    rgba(255, 244, 214, 0.62),
-    rgba(255, 214, 160, 0.34) 28%,
-    rgba(255, 150, 110, 0.12) 58%,
+    rgba(255, 248, 226, 0.9),
+    rgba(255, 232, 190, 0.6) 9%,
+    rgba(255, 206, 150, 0.26) 24%,
+    rgba(255, 150, 110, 0.08) 50%,
     transparent
   );
   mix-blend-mode: screen;
@@ -219,15 +220,16 @@ a:focus-visible {
 }
 /* The beam on the border. */
 .card::before {
-  background: radial-gradient(440px circle at var(--x) var(--y), #fff6dc, rgba(255, 170, 110, 0.85) 30%, transparent 62%);
+  background: radial-gradient(440px circle at var(--x) var(--y), #fffaf0, #ffd9a8 12%, rgba(255, 170, 110, 0.7) 28%, transparent 60%);
   z-index: -1;
 }
 /* The beam on the card face: warm light added on top of the content. */
 .card__inner::after {
   background: radial-gradient(
     400px circle at var(--x) var(--y),
-    rgba(255, 236, 190, 0.34),
-    rgba(255, 150, 100, 0.14) 45%,
+    rgba(255, 244, 214, 0.6),
+    rgba(255, 220, 170, 0.3) 14%,
+    rgba(255, 150, 100, 0.1) 40%,
     transparent 70%
   );
   mix-blend-mode: screen;
