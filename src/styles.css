@@ -366,7 +366,9 @@ a:focus-visible {
   font-size: 0.875rem;
 }
 .card__tags { color: rgba(255, 244, 236, 0.6); }
-.card__links { display: flex; align-items: center; gap: 14px; }
+/* The auto margin keeps the links on the right when a long label, such as
+   "Chrome Web Store", pushes them onto a line of their own. */
+.card__links { display: flex; align-items: center; gap: 14px; margin-left: auto; white-space: nowrap; }
 .card__live {
   padding: 4px 12px;
   border-radius: 999px;
