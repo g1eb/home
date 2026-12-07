@@ -30,9 +30,9 @@ export const projects = [
   {
     title: 'Psych.cat',
     year: 2026,
-    description: 'Psychology and mental health, explained with cats.',
+    description: 'Anything and everything psych and cats.',
     tags: ['Web'],
-    thumb: 'cat',
+    thumb: 'psychcat',
     demo: 'https://psych.cat',
     repo: null,
   },

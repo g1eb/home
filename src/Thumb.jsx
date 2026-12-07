@@ -1,3 +1,5 @@
+import PsychCat from './PsychCat.jsx'
+
 // Drawn preview images, one motif per project. Swap any of them for a real
 // screenshot by setting `image` on the project in data.js.
 
@@ -39,23 +41,6 @@ function Town() {
     }
   }
   return <>{cells}</>
-}
-
-function Cat() {
-  return (
-    <g transform="translate(160 108)">
-      <polygon points="-52,-22 -44,-70 -12,-44" fill={PINK} />
-      <polygon points="52,-22 44,-70 12,-44" fill={PINK} />
-      <circle r="52" fill={EMBER} />
-      <ellipse cx="-20" cy="-6" rx="7" ry="11" fill="#130065" />
-      <ellipse cx="20" cy="-6" rx="7" ry="11" fill="#130065" />
-      <polygon points="-6,12 6,12 0,20" fill={PAPER} />
-      <g stroke={PAPER} strokeWidth="2" strokeLinecap="round" opacity=".8">
-        <line x1="-30" y1="18" x2="-66" y2="12" /><line x1="-30" y1="24" x2="-64" y2="30" />
-        <line x1="30" y1="18" x2="66" y2="12" /><line x1="30" y1="24" x2="64" y2="30" />
-      </g>
-    </g>
-  )
 }
 
 function Heatmap({ seed }) {
@@ -224,7 +209,6 @@ function Scroll() {
 
 const MOTIFS = {
   town: <Town />,
-  cat: <Cat />,
   heatmap: <Heatmap seed={3} />,
   heatmap2: <Heatmap seed={88} />,
   heatmap3: <Heatmap seed={41} />,
@@ -247,6 +231,7 @@ export default function Thumb({ kind, image, title }) {
   if (image) {
     return <img className="card__thumb" src={image} alt={`Screenshot of ${title}`} loading="lazy" />
   }
+  if (kind === 'psychcat') return <PsychCat />
   return (
     <svg className="card__thumb" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <rect width="320" height="200" fill="#1B0A5C" fillOpacity="0.28" />
