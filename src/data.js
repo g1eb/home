@@ -233,7 +233,7 @@ const scholarPage = (id) =>
   `https://scholar.google.com/citations?view_op=view_citation&hl=en&user=bM_vetkAAAAJ&citation_for_view=bM_vetkAAAAJ:${id}`
 
 export const publications = [
-  { title: 'Operational Collective Intelligence of Humans and Machines', venue: 'arXiv', year: 2024, url: scholarPage('zYLM7Y9cAGgC') },
+  { title: 'Operational Collective Intelligence of Humans and Machines', venue: 'HCI International', year: 2024, url: scholarPage('zYLM7Y9cAGgC') },
   { title: 'Hybrid Forecasting of Geopolitical Events', venue: 'AI Magazine', year: 2023, url: scholarPage('IjCSPb-OGe4C') },
   { title: 'User-Friendly Comparison of Similarity Algorithms on Wikidata', venue: 'CEUR-WS', year: 2021, url: scholarPage('UeHWp8X0CEIC') },
   { title: 'SAGE: A Hybrid Geopolitical Event Forecasting System', venue: 'IJCAI', year: 2019, url: scholarPage('qjMakFHDy7sC') },
