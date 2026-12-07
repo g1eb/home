@@ -117,6 +117,16 @@ export const projects = [
     repo: 'https://github.com/g1eb/calendar-heatmap',
   },
   {
+    title: 'Text animation',
+    year: 2016,
+    description: 'The floating text animation in plain JavaScript and CSS, with no framework needed.',
+    tags: ['JavaScript', 'CSS'],
+    thumb: 'text3',
+    image: './previews/text-animation.jpg',
+    demo: 'https://g1eb.github.io/text-animation/',
+    repo: 'https://github.com/g1eb/text-animation',
+  },
+  {
     title: 'Wordcloud',
     year: 2016,
     description: 'Turn any text into a word cloud.',

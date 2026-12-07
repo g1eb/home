@@ -218,6 +218,7 @@ const MOTIFS = {
   cloud: <Cloud />,
   text: <Text label="React!?" />,
   text2: <Text label="Angular" />,
+  text3: <Text label="a1b2c3d" />,
   datetime: <Datetime />,
   datetime2: <Datetime variant />,
   range: <Range />,
