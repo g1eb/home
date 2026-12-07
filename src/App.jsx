@@ -178,7 +178,7 @@ function Publications() {
         ))}
       </ul>
       <p className="section__more">
-        Citations and the full list are on <a href={profile.scholar} target="_blank" rel="noreferrer">Google Scholar</a>.
+        Citations and the full list of research articles is on <a href={profile.scholar} target="_blank" rel="noreferrer">Google Scholar</a>
       </p>
     </section>
   )
