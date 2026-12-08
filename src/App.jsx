@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
+import { faGithub, faLinkedinIn, faXTwitter } from '@fortawesome/free-brands-svg-icons'
 import Background from './Background.jsx'
 import Thumb from './Thumb.jsx'
 import profilePhoto from './assets/profile.jpg'
@@ -184,6 +185,22 @@ function Publications() {
   )
 }
 
+const socials = [
+  { name: 'GitHub', url: profile.github, icon: faGithub },
+  { name: 'LinkedIn', url: profile.linkedin, icon: faLinkedinIn },
+  { name: 'X', url: profile.x, icon: faXTwitter },
+]
+
+// Font Awesome describes an icon as [width, height, ligatures, unicode, path].
+function BrandIcon({ icon }) {
+  const [width, height, , , path] = icon.icon
+  return (
+    <svg viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false">
+      <path d={path} fill="currentColor" />
+    </svg>
+  )
+}
+
 function Contact() {
   return (
     <footer className="section contact" id="contact" aria-labelledby="contact-title">
@@ -192,6 +209,15 @@ function Contact() {
       <p className="contact__more">
         All code lives on <a href={profile.github} target="_blank" rel="noreferrer">github.com/{profile.handle}</a>
       </p>
+      <ul className="contact__social">
+        {socials.map(({ name, url, icon }) => (
+          <li key={name}>
+            <a href={url} title={url} aria-label={`${name}: ${url}`} target="_blank" rel="noreferrer">
+              <BrandIcon icon={icon} />
+            </a>
+          </li>
+        ))}
+      </ul>
     </footer>
   )
 }

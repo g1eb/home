@@ -453,6 +453,26 @@ a:focus-visible {
 .contact__mail:hover { color: var(--peach); }
 .contact__more { margin-top: 22px; }
 .contact__more a { font-weight: 500; text-underline-offset: 4px; }
+.contact__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.contact__social a {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 244, 236, 0.28);
+  background: rgba(255, 244, 236, 0.08);
+  color: var(--paper);
+}
+.contact__social a:hover { background: var(--ember); border-color: var(--ember); color: var(--ink); }
+.contact__social svg { width: 22px; height: 22px; }
 
 /* ---------- Small screens ---------- */
 

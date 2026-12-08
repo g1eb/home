@@ -7,6 +7,8 @@ export const profile = {
   bio: "Twelve years of building web applications, data visualizations and research software, most recently at USC's Information Sciences Institute. Five years of teaching programming and databases at Chapman, USC and UCLA.",
   email: 'mail@g1eb.com',
   github: 'https://github.com/g1eb',
+  linkedin: 'https://www.linkedin.com/in/g1eb/',
+  x: 'https://x.com/g1eb',
   scholar: 'https://scholar.google.com/citations?user=bM_vetkAAAAJ',
 }
 
