@@ -39,6 +39,16 @@ export const projects = [
     repo: null,
   },
   {
+    title: 'Zen Garden',
+    year: 2026,
+    description: 'Take a break and relax, one tile at a time. A small, quiet game with no way to lose.',
+    tags: ['React', 'Vite', 'GSAP'],
+    thumb: 'town',
+    image: './previews/zen-garden.jpg',
+    demo: 'https://zen-garden.app/',
+    repo: 'https://github.com/g1eb/ZenGarden',
+  },
+  {
     title: 'clicker-js',
     year: 2026,
     description: 'Counts every click and tap on a page, and how many of them landed on target. No dependencies, under 2 kB.',
