@@ -6,6 +6,36 @@ import Thumb from './Thumb.jsx'
 import profilePhoto from './assets/profile.jpg'
 import { profile, projects, teaching, publications } from './data.js'
 
+const socials = [
+  { name: 'GitHub', url: profile.github, icon: faGithub },
+  { name: 'LinkedIn', url: profile.linkedin, icon: faLinkedinIn },
+  { name: 'X', url: profile.x, icon: faXTwitter },
+]
+
+// Font Awesome describes an icon as [width, height, ligatures, unicode, path].
+function BrandIcon({ icon }) {
+  const [width, height, , , path] = icon.icon
+  return (
+    <svg viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false">
+      <path d={path} fill="currentColor" />
+    </svg>
+  )
+}
+
+function Socials({ className = '' }) {
+  return (
+    <ul className={`social ${className}`}>
+      {socials.map(({ name, url, icon }) => (
+        <li key={name}>
+          <a href={url} title={url} aria-label={`${name}: ${url}`} target="_blank" rel="noreferrer">
+            <BrandIcon icon={icon} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 function Hero() {
   const ref = useRef(null)
 
@@ -43,6 +73,7 @@ function Hero() {
         <div className="hero__rest">
           <p className="hero__tagline">{profile.tagline}</p>
           <p className="hero__bio">{profile.bio}</p>
+          <Socials />
           <div className="hero__actions">
             <a className="btn btn--solid" href="#projects">See projects</a>
             <a className="btn" href={`mailto:${profile.email}`}>Email me</a>
@@ -185,22 +216,6 @@ function Publications() {
   )
 }
 
-const socials = [
-  { name: 'GitHub', url: profile.github, icon: faGithub },
-  { name: 'LinkedIn', url: profile.linkedin, icon: faLinkedinIn },
-  { name: 'X', url: profile.x, icon: faXTwitter },
-]
-
-// Font Awesome describes an icon as [width, height, ligatures, unicode, path].
-function BrandIcon({ icon }) {
-  const [width, height, , , path] = icon.icon
-  return (
-    <svg viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false">
-      <path d={path} fill="currentColor" />
-    </svg>
-  )
-}
-
 function Contact() {
   return (
     <footer className="section contact" id="contact" aria-labelledby="contact-title">
@@ -209,15 +224,7 @@ function Contact() {
       <p className="contact__more">
         All code lives on <a href={profile.github} target="_blank" rel="noreferrer">github.com/{profile.handle}</a>
       </p>
-      <ul className="contact__social">
-        {socials.map(({ name, url, icon }) => (
-          <li key={name}>
-            <a href={url} title={url} aria-label={`${name}: ${url}`} target="_blank" rel="noreferrer">
-              <BrandIcon icon={icon} />
-            </a>
-          </li>
-        ))}
-      </ul>
+      <Socials />
     </footer>
   )
 }
