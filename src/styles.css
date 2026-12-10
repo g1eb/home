@@ -162,8 +162,22 @@ a:focus-visible {
   box-shadow: 0 14px 34px -14px rgba(10, 0, 51, 0.65);
 }
 @media (min-width: 720px) {
-  .hero__id { display: flex; align-items: center; gap: clamp(20px, 3vw, 40px); padding-top: 0; }
-  .hero__photo { position: static; width: clamp(104px, 16vw, 216px); }
+  /* Side by side, the portrait is as tall as the name: its top meets the top
+     of the first name and its bottom the baseline of the surname. The name
+     is a little smaller here so that both fit on the narrowest of these
+     screens. */
+  .hero__id {
+    --name-size: clamp(3.4rem, 14vw, 12.5rem);
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(20px, 3vw, 40px);
+    padding-top: 0;
+  }
+  .hero__photo {
+    position: static;
+    width: calc(var(--name-size) * 1.7);
+    margin-top: calc(var(--name-size) * 0.0215);
+  }
 }
 
 .hero__name {
