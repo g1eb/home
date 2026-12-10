@@ -39,6 +39,16 @@ export const projects = [
     repo: null,
   },
   {
+    title: 'clicker-js',
+    year: 2026,
+    description: 'Counts every click and tap on a page, and how many of them landed on target. No dependencies, under 2 kB.',
+    tags: ['JavaScript', 'TypeScript', 'npm'],
+    thumb: 'scroll',
+    image: './previews/clicker-js.jpg',
+    demo: 'https://g1eb.github.io/clicker-js/',
+    repo: 'https://github.com/g1eb/clicker-js',
+  },
+  {
     title: 'React datetime inputs',
     year: 2017,
     description: 'React components for picking a date and a time without a calendar popup.',
