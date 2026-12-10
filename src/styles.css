@@ -497,6 +497,13 @@ a:focus-visible {
 
 /* ---------- Small screens ---------- */
 
+/* Phones: start the name right under the header instead of pushing it to
+   the bottom of the first screen. */
+@media (max-width: 719px) {
+  .hero { min-height: 0; }
+  .hero__body { margin-top: 0; padding-top: 4px; }
+}
+
 @media (max-width: 639px) {
   .nav__extra { display: none; }
   .bg__beam { width: 520px; height: 520px; margin: -260px 0 0 -260px; }
