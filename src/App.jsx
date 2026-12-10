@@ -229,7 +229,7 @@ function Contact() {
   )
 }
 
-// A round button in the bottom left corner that appears once the visitor has
+// A round button in the bottom right corner that appears once the visitor has
 // scrolled past most of the first screen, and scrolls back to the top.
 function ToTop() {
   const [shown, setShown] = useState(false)
