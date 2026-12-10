@@ -138,16 +138,22 @@ a:focus-visible {
 
 .hero__body { margin-top: auto; padding-top: 48px; }
 
+/* On narrow screens the portrait sits in the top right corner of the name:
+   beside the first name, resting just above the surname. The padding makes
+   room for the part of it that rises above the first name. */
 .hero__id {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 20px;
+  --name-size: clamp(3.4rem, 15.5vw, 12.5rem);
+  --photo: clamp(124px, 38vw, 240px);
+  position: relative;
+  padding-top: calc(var(--photo) - var(--name-size) * 0.7);
 }
-/* A round portrait beside the name; above it on narrow screens. */
+/* A round portrait; to the left of the name on wide screens. */
 .hero__photo {
+  position: absolute;
+  right: 0;
+  bottom: calc(var(--name-size) * 1.02);
   flex: none;
-  width: clamp(104px, 16vw, 216px);
+  width: var(--photo);
   height: auto;
   aspect-ratio: 1;
   border-radius: 50%;
@@ -156,13 +162,14 @@ a:focus-visible {
   box-shadow: 0 14px 34px -14px rgba(10, 0, 51, 0.65);
 }
 @media (min-width: 720px) {
-  .hero__id { flex-direction: row; align-items: center; gap: clamp(20px, 3vw, 40px); }
+  .hero__id { display: flex; align-items: center; gap: clamp(20px, 3vw, 40px); padding-top: 0; }
+  .hero__photo { position: static; width: clamp(104px, 16vw, 216px); }
 }
 
 .hero__name {
   font-family: var(--display);
   font-weight: 700;
-  font-size: clamp(3.4rem, 15.5vw, 12.5rem);
+  font-size: var(--name-size);
   line-height: 0.86;
   letter-spacing: -0.045em;
   margin-left: -0.04em;
