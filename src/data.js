@@ -49,6 +49,16 @@ export const projects = [
     repo: 'https://github.com/g1eb/ZenGarden',
   },
   {
+    title: 'NewPage',
+    year: 2026,
+    description: 'A personal start page for your browser: clock, weather, link tiles and notes over a fresh background photo. No account, everything stays in your browser.',
+    tags: ['JavaScript', 'HTML', 'CSS'],
+    thumb: 'tab',
+    image: './previews/new-page.jpg',
+    demo: 'https://new-page.me',
+    repo: 'https://github.com/g1eb/NewPage',
+  },
+  {
     title: 'clicker-js',
     year: 2026,
     description: 'Counts every click and tap on a page, and how many of them landed on target. No dependencies, under 2 kB.',
