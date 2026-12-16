@@ -20,6 +20,16 @@ export const profile = {
 // then the card shows the drawn thumbnail named in `thumb`.
 export const projects = [
   {
+    title: 'Picstract',
+    year: 2026,
+    description: 'Research, in three pictures. Drop in a research paper and get its story as a three-panel cartoon: why, how and what, backed by quotes from the paper.',
+    tags: ['React', 'TypeScript', 'Django'],
+    thumb: 'notes',
+    image: './previews/picstract.jpg',
+    demo: 'https://picstract.com',
+    repo: 'https://github.com/g1eb/picstract',
+  },
+  {
     title: 'WikiTown',
     year: 2026,
     description: 'Wikipedia as a small illustrated town of hexagonal tiles. Each building opens a reading list of related articles.',
