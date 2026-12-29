@@ -49,6 +49,16 @@ export const projects = [
     repo: null,
   },
   {
+    title: 'Build a Data Center',
+    year: 2026,
+    description: 'A satirical game about what data centers cost the places they are built in. Enter a US zip code, build on its real map and watch the costs your balance sheet leaves out.',
+    tags: ['React', 'Vite', 'MapLibre'],
+    thumb: 'town',
+    image: './previews/data-center.jpg',
+    demo: 'https://data-center.build',
+    repo: 'https://github.com/g1eb/DataCenter',
+  },
+  {
     title: 'Zen Garden',
     year: 2026,
     description: 'Take a break and relax, one tile at a time. A small, quiet game with no way to lose.',
