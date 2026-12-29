@@ -20,6 +20,16 @@ export const profile = {
 // then the card shows the drawn thumbnail named in `thumb`.
 export const projects = [
   {
+    title: 'Build a Data Center',
+    year: 2026,
+    description: 'A satirical game about what data centers cost the places they are built in. Enter a US zip code, build on its real map and watch the costs your balance sheet leaves out.',
+    tags: ['React', 'Vite', 'MapLibre'],
+    thumb: 'town',
+    image: './previews/data-center.jpg',
+    demo: 'https://data-center.build',
+    repo: 'https://github.com/g1eb/DataCenter',
+  },
+  {
     title: 'Picstract',
     year: 2026,
     description: 'Research, in three pictures. Drop in a research paper and get its story as a three-panel cartoon: why, how and what, backed by quotes from the paper.',
@@ -47,16 +57,6 @@ export const projects = [
     thumb: 'psychcat',
     demo: 'https://psych.cat',
     repo: null,
-  },
-  {
-    title: 'Build a Data Center',
-    year: 2026,
-    description: 'A satirical game about what data centers cost the places they are built in. Enter a US zip code, build on its real map and watch the costs your balance sheet leaves out.',
-    tags: ['React', 'Vite', 'MapLibre'],
-    thumb: 'town',
-    image: './previews/data-center.jpg',
-    demo: 'https://data-center.build',
-    repo: 'https://github.com/g1eb/DataCenter',
   },
   {
     title: 'Zen Garden',
