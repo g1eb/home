@@ -348,7 +348,6 @@ a:focus-visible {
 .card:hover .card__thumb { transform: scale(1.04); }
 
 .card__text {
-  position: relative;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -368,7 +367,8 @@ a:focus-visible {
 }
 .card__year { font-size: 0.875rem; font-variant-numeric: tabular-nums; opacity: 0.65; }
 
-/* The title link covers the whole card. */
+/* The title link covers the whole card, picture included. Its stretched box is
+   measured from .card__inner, so nothing between the two may be positioned. */
 .card__link { text-decoration: none; }
 .card__link::after { content: ''; position: absolute; inset: 0; z-index: 3; }
 .card:has(.card__link:focus-visible) { outline: 3px solid var(--paper); outline-offset: 3px; }
